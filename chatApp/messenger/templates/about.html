@@ -1,0 +1,258 @@
+
+{% extends 'master.html' %}
+{% load static %}
+
+{% block title %}About Us - Chat App{% endblock title %}
+
+{% block content %}
+
+<!-- <div class="container-fluid bg-light min-vh-100 py-5">
+
+    <div class="container">
+
+        
+        <div class="row align-items-center mb-5">
+
+            <div class="col-lg-6 mb-4">
+                <span class="badge bg-primary rounded-pill px-3 py-2 mb-3">
+                    About Our Platform
+                </span>
+
+                <h1 class="fw-bold display-5 mb-3">
+                    Connecting People,<br>
+                    <span class="text-primary">One Message at a Time.</span>
+                </h1>
+
+                <p class="text-muted fs-5">
+                    Welcome to {{ site_name|default:"ChatApp" }}!
+                    We believe communication should be simple,
+                    fast, and accessible to everyone.
+                </p>
+
+                <a href="{% url 'home' %}"
+                   class="btn btn-primary rounded-pill px-4 py-2 mt-3">
+                    Back to Home
+                </a>
+            </div>
+
+            <div class="col-lg-6 text-center">
+                <img
+                    src="{% static 'images/about-chat.png' %}"
+                    class="img-fluid rounded-4 shadow"
+                    alt="About Chat App"
+                >
+            </div>
+
+        </div>
+
+
+        
+        <div class="card border-0 shadow-sm rounded-4 mb-5">
+            <div class="card-body p-4 p-lg-5 text-center">
+
+                <h2 class="fw-bold mb-3">Our Mission</h2>
+
+                <p class="text-muted mx-auto" style="max-width: 750px;">
+                    {{ mission|default:"Our mission is to make online communication easier and more meaningful. We want people to stay connected with friends, family, and communities from anywhere in the world." }}
+                </p>
+
+            </div>
+        </div>
+
+
+        
+        <div class="text-center mb-4">
+            <h2 class="fw-bold">What We Offer</h2>
+            <p class="text-muted">
+                Explore the features that make our platform special.
+            </p>
+        </div>
+
+        <div class="row g-4 mb-5">
+
+            {% for feature in features %}
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-body p-4 text-center">
+
+                        <div class="bg-primary bg-opacity-10
+                                    text-primary rounded-circle
+                                    d-inline-flex align-items-center
+                                    justify-content-center mb-3"
+                             style="width: 65px; height: 65px;">
+
+                            <i class="{{ feature.icon }} fs-3"></i>
+
+                        </div>
+
+                        <h5 class="fw-bold">
+                            {{ feature.title }}
+                        </h5>
+
+                        <p class="text-muted mb-0">
+                            {{ feature.description }}
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <div class="col-12 text-center">
+                <p class="text-muted">
+                    Features will be available soon.
+                </p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        
+        <div class="bg-primary text-white rounded-4 p-4 p-lg-5 mb-5">
+
+            <div class="text-center mb-4">
+                <h2 class="fw-bold">Our Community</h2>
+                <p class="text-white-50">
+                    Growing together, connecting forever.
+                </p>
+            </div>
+
+            <div class="row text-center g-4">
+
+                <div class="col-6 col-md-3">
+                    <h2 class="fw-bold">
+                        {{ total_users|default:0 }}+
+                    </h2>
+                    <p class="mb-0">Total Users</p>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <h2 class="fw-bold">
+                        {{ total_messages|default:0 }}+
+                    </h2>
+                    <p class="mb-0">Messages</p>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <h2 class="fw-bold">
+                        {{ online_users|default:0 }}
+                    </h2>
+                    <p class="mb-0">Online Users</p>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <h2 class="fw-bold">
+                        {{ total_groups|default:0 }}+
+                    </h2>
+                    <p class="mb-0">Chat Groups</p>
+                </div>
+
+            </div>
+        </div>
+
+
+        
+        <div class="text-center mb-4">
+            <h2 class="fw-bold">Meet Our Team</h2>
+            <p class="text-muted">
+                The people behind our platform.
+            </p>
+        </div>
+
+        <div class="row g-4 mb-5">
+
+            {% for member in team_members %}
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <img
+                        src="{{ member.image.url }}"
+                        class="card-img-top rounded-top-4"
+                        style="height: 250px; object-fit: cover;"
+                        alt="{{ member.name }}"
+                    >
+
+                    <div class="card-body text-center">
+
+                        <h5 class="fw-bold mb-1">
+                            {{ member.name }}
+                        </h5>
+
+                        <p class="text-primary mb-2">
+                            {{ member.position }}
+                        </p>
+
+                        <p class="text-muted small">
+                            {{ member.bio|truncatewords:15 }}
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <div class="col-12 text-center py-4">
+                <p class="text-muted">
+                    Our team information will be updated soon.
+                </p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+    
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body text-center p-5">
+
+                <h2 class="fw-bold mb-3">
+                    Ready to Connect?
+                </h2>
+
+                <p class="text-muted mb-4">
+                    Join our community and start chatting
+                    with your friends today.
+                </p>
+
+                {% if user.is_authenticated %}
+
+                    <a href="{% url 'home' %}"
+                       class="btn btn-primary rounded-pill px-5">
+                        Start Chatting
+                    </a>
+
+                {% else %}
+
+                    <a href="{% url 'register' %}"
+                       class="btn btn-primary rounded-pill px-5">
+                        Create Account
+                    </a>
+
+                {% endif %}
+
+            </div>
+        </div>
+
+    </div>
+</div> -->
+
+<div class="container mt-5">
+    <div class="alert alert-success">
+        Bootstrap is working successfully!
+    </div>
+
+    <button class="btn btn-primary">
+        Test Bootstrap
+    </button>
+</div>
+{% endblock content%}

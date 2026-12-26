@@ -1,268 +1,186 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Contact Us — Chatly</title>
 
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
-        crossorigin="anonymous">
+{% extends 'master.html' %}
 
-  <style>
-    :root {
-      --chat-primary: #6366f1;
-      --chat-dark: #0f172a;
-    }
+{% block title %}
+    Contact Us
+{% endblock %}
 
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    }
+{% block content %}
 
-    .navbar-brand {
-      font-weight: 800;
-      letter-spacing: -.5px;
-    }
+<div class="container mt-5 mb-5">
 
-    .page-header {
-      background: linear-gradient(135deg, #eef2ff, #ecfeff);
-      padding: 80px 0;
-    }
-
-    .btn-chat {
-      background: var(--chat-primary);
-      border: none;
-      color: #fff;
-      padding: .8rem 1.6rem;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-
-    .btn-chat:hover {
-      background: #4f46e5;
-      color: #fff;
-    }
-
-    .contact-card {
-      border: none;
-      border-radius: 1.25rem;
-      box-shadow: 0 15px 40px rgba(15, 23, 42, .08);
-    }
-
-    .contact-icon {
-      width: 52px;
-      height: 52px;
-      display: grid;
-      place-items: center;
-      font-size: 1.4rem;
-      border-radius: 1rem;
-      background: #eef2ff;
-      color: var(--chat-primary);
-    }
-
-    .form-control,
-    .form-select {
-      border-radius: .75rem;
-      padding: .8rem 1rem;
-    }
-
-    footer a {
-      text-decoration: none;
-      color: #94a3b8;
-    }
-
-    footer a:hover {
-      color: #fff;
-    }
-  </style>
-</head>
-
-<body>
-
-  <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg bg-white sticky-top shadow-sm">
-    <div class="container">
-      <a class="navbar-brand text-primary" href="index.html">💬 Chatly</a>
-
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-              data-bs-target="#mainNav" aria-controls="mainNav"
-              aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-
-      <div class="collapse navbar-collapse" id="mainNav">
-        <ul class="navbar-nav mx-auto">
-          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="index.html#features">Features</a></li>
-          <li class="nav-item"><a class="nav-link" href="#">Pricing</a></li>
-          <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
-        </ul>
-
-        <div class="d-flex gap-2">
-          <a href="#" class="btn btn-outline-primary rounded-pill px-4">Login</a>
-          <a href="#" class="btn btn-chat">Get Started</a>
-        </div>
-      </div>
+    <!-- Page Heading -->
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">{{ page_title }}</h1>
+        <p class="text-muted">{{ description }}</p>
     </div>
-  </nav>
 
-  <!-- Page Header -->
-  <section class="page-header text-center">
-    <div class="container">
-      <span class="badge rounded-pill text-bg-primary mb-3">We’re here to help</span>
-      <h1 class="fw-bold mb-3">Contact Chatly</h1>
-      <p class="text-muted mb-0">
-        Have a question, feedback, or need support? Send us a message and our team will reply soon.
-      </p>
-    </div>
-  </section>
+    <div class="row g-4">
 
-  <!-- Contact Section -->
-  <section class="py-5">
-    <div class="container">
-      <div class="row g-4">
+        <!-- Contact Information -->
+        <div class="col-md-5">
 
-        <!-- Contact Info -->
-        <div class="col-lg-5">
-          <div class="contact-card p-4 p-lg-5 h-100">
-            <h3 class="fw-bold mb-4">Get in touch</h3>
+            <div class="card shadow-sm border-0 p-4 h-100">
 
-            <div class="d-flex gap-3 mb-4">
-              <div class="contact-icon">📧</div>
-              <div>
-                <h6 class="fw-bold mb-1">Email</h6>
-                <p class="text-muted mb-0">support@chatly.com</p>
-              </div>
+                <h3 class="fw-bold mb-4">Get In Touch</h3>
+
+                <div class="mb-4">
+                    <h6 class="fw-bold">Email Address</h6>
+                    <p class="text-muted">{{ email }}</p>
+                </div>
+
+                <div class="mb-4">
+                    <h6 class="fw-bold">Phone Number</h6>
+                    <p class="text-muted">{{ phone }}</p>
+                </div>
+
+                <div class="mb-4">
+                    <h6 class="fw-bold">Our Address</h6>
+                    <p class="text-muted">{{ address }}</p>
+                </div>
+
+                <div>
+                    <h6 class="fw-bold">Working Hours</h6>
+                    <p class="text-muted">{{ working_hours }}</p>
+                </div>
+
+                <hr>
+
+                <h6 class="fw-bold">Contact Status</h6>
+
+                {% if is_available %}
+                    <span class="badge bg-success">Available</span>
+                {% else %}
+                    <span class="badge bg-danger">Unavailable</span>
+                {% endif %}
+
             </div>
 
-            <div class="d-flex gap-3 mb-4">
-              <div class="contact-icon">📞</div>
-              <div>
-                <h6 class="fw-bold mb-1">Phone</h6>
-                <p class="text-muted mb-0">+880 1XXX-XXXXXX</p>
-              </div>
-            </div>
-
-            <div class="d-flex gap-3 mb-4">
-              <div class="contact-icon">📍</div>
-              <div>
-                <h6 class="fw-bold mb-1">Office</h6>
-                <p class="text-muted mb-0">Dhaka, Bangladesh</p>
-              </div>
-            </div>
-
-            <div class="d-flex gap-3">
-              <div class="contact-icon">⏰</div>
-              <div>
-                <h6 class="fw-bold mb-1">Support Hours</h6>
-                <p class="text-muted mb-0">Saturday–Thursday, 9:00 AM–6:00 PM</p>
-              </div>
-            </div>
-          </div>
         </div>
+
 
         <!-- Contact Form -->
-        <div class="col-lg-7">
-          <div class="contact-card p-4 p-lg-5">
-            <h3 class="fw-bold mb-3">Send a message</h3>
-            <p class="text-muted mb-4">
-              Fill out the form below and we’ll get back to you within 24 hours.
+        <div class="col-md-7">
+
+            <div class="card shadow-sm border-0 p-4">
+
+                <h3 class="fw-bold mb-4">Send Us a Message</h3>
+
+                <form method="POST" action="{% url 'contact' %}">
+
+                    {% csrf_token %}
+
+                    <!-- Name -->
+                    <div class="mb-3">
+                        <label class="form-label">Your Name</label>
+                        <input
+                            type="text"
+                            name="name"
+                            class="form-control"
+                            placeholder="Enter your name"
+                            value="{{ request.POST.name|default:'' }}"
+                            required
+                        >
+                    </div>
+
+                    <!-- Email -->
+                    <div class="mb-3">
+                        <label class="form-label">Your Email</label>
+                        <input
+                            type="email"
+                            name="email"
+                            class="form-control"
+                            placeholder="Enter your email"
+                            value="{{ request.POST.email|default:'' }}"
+                            required
+                        >
+                    </div>
+
+                    <!-- Subject -->
+                    <div class="mb-3">
+                        <label class="form-label">Subject</label>
+                        <input
+                            type="text"
+                            name="subject"
+                            class="form-control"
+                            placeholder="Enter subject"
+                            required
+                        >
+                    </div>
+
+                    <!-- Message -->
+                    <div class="mb-3">
+                        <label class="form-label">Message</label>
+                        <textarea
+                            name="message"
+                            class="form-control"
+                            rows="5"
+                            placeholder="Write your message..."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Send Message
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Frequently Asked Questions -->
+    <div class="mt-5">
+
+        <h3 class="fw-bold text-center mb-4">
+            Frequently Asked Questions
+        </h3>
+
+        <div class="accordion" id="faqAccordion">
+
+            {% for faq in faqs %}
+
+            <div class="accordion-item">
+
+                <h2 class="accordion-header">
+                    <button
+                        class="accordion-button {% if not forloop.first %}collapsed{% endif %}"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#faq{{ forloop.counter }}"
+                    >
+                        {{ faq.question }}
+                    </button>
+                </h2>
+
+                <div
+                    id="faq{{ forloop.counter }}"
+                    class="accordion-collapse collapse {% if forloop.first %}show{% endif %}"
+                    data-bs-parent="#faqAccordion"
+                >
+                    <div class="accordion-body">
+                        {{ faq.answer }}
+                    </div>
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <p class="text-center text-muted">
+                No questions available.
             </p>
 
-            <form>
-              <div class="row g-3">
-                <div class="col-md-6">
-                  <label class="form-label fw-semibold">Full Name</label>
-                  <input type="text" class="form-control" placeholder="Enter your name" required>
-                </div>
+            {% endfor %}
 
-                <div class="col-md-6">
-                  <label class="form-label fw-semibold">Email Address</label>
-                  <input type="email" class="form-control" placeholder="you@example.com" required>
-                </div>
-
-                <div class="col-md-6">
-                  <label class="form-label fw-semibold">Phone Number</label>
-                  <input type="tel" class="form-control" placeholder="+880 1XXX-XXXXXX">
-                </div>
-
-                <div class="col-md-6">
-                  <label class="form-label fw-semibold">Subject</label>
-                  <select class="form-select" required>
-                    <option selected disabled>Choose a topic</option>
-                    <option>General Support</option>
-                    <option>Account Issue</option>
-                    <option>Billing & Payment</option>
-                    <option>Business Inquiry</option>
-                    <option>Feedback</option>
-                  </select>
-                </div>
-
-                <div class="col-12">
-                  <label class="form-label fw-semibold">Message</label>
-                  <textarea class="form-control" rows="5"
-                            placeholder="Write your message here..." required></textarea>
-                </div>
-
-                <div class="col-12">
-                  <div class="form-check">
-                    <input class="form-check-input" type="checkbox" id="privacy" required>
-                    <label class="form-check-label text-muted" for="privacy">
-                      I agree to the privacy policy and terms of service.
-                    </label>
-                  </div>
-                </div>
-
-                <div class="col-12">
-                  <button type="submit" class="btn btn-chat btn-lg px-5">
-                    Send Message
-                  </button>
-                </div>
-              </div>
-            </form>
-          </div>
         </div>
-      </div>
+
     </div>
-  </section>
 
-  <!-- Footer -->
-  <footer class="bg-dark text-light pt-5 pb-4">
-    <div class="container">
-      <div class="row g-4">
-        <div class="col-md-4">
-          <h5 class="fw-bold">💬 Chatly</h5>
-          <p class="text-muted small">
-            A modern chat application for personal and team communication.
-          </p>
-        </div>
+</div>
 
-        <div class="col-md-4">
-          <h6 class="fw-bold">Quick Links</h6>
-          <ul class="list-unstyled small">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="index.html#features">Features</a></li>
-            <li><a href="#">Pricing</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </div>
-
-        <div class="col-md-4">
-          <h6 class="fw-bold">Get the app</h6>
-          <a href="#" class="btn btn-outline-light rounded-pill me-2 mb-2">Android</a>
-          <a href="#" class="btn btn-outline-light rounded-pill mb-2">iOS</a>
-        </div>
-      </div>
-
-      <hr class="border-secondary" />
-      <p class="text-center text-muted small mb-0">
-        © 2026 Chatly. All rights reserved.
-      </p>
-    </div>
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
-          crossorigin="anonymous"></script>
-</body>
-</html>
+{% endblock %}

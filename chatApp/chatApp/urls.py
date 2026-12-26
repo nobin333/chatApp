@@ -6,7 +6,7 @@ from django.urls import path, include # pyright: ignore[reportMissingModuleSourc
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include("messenger.urls")),
-    path('', include("accounts.urls")),
+   path('', include("messenger.urls")), 
+    # path('', include("accounts.urls")),
     
 ]

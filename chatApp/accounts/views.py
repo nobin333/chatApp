@@ -1,4 +1,4 @@
-from django.shortcuts import render # type: ignore
+# from django.shortcuts import render # type: ignore
 
-def accounts(req):
-    return render(req, "accounts.html")
+# def accounts(req):
+#     return render(req, "accounts.html")

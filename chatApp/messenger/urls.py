@@ -1,10 +1,13 @@
 
 # from django.contrib import admin # pyright: ignore[reportMissingModuleSource]
 from django.urls import path # pyright: ignore[reportMissingModuleSource]
-from messenger.views import home, contact_page 
+from messenger.views import home, about_page, contact_page, user_data, user_list
 
 
 urlpatterns = [
-    path('', home),
-    path('contact/', contact_page ),
+    path('', home, name= "home" ), 
+    path('about/', about_page , name= "about"),
+    path('contact/', contact_page , name= "contact"),
+    path('user/', user_list , name= "user"),
+    path('userdata/', user_data , name= "userdata"),
 ]
