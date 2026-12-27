@@ -15,16 +15,31 @@ def user_list (req):
      return render(req, 'user.html', context)
 def user_data(req):
     if req.method == 'POST':
-        username = req.POST.get('username')
-        location = req.POST.get('location')
-        age = req.POST.get('age')
+        u = req.POST.get('username')
+        l = req.POST.get('location')
+        a = req.POST.get('age')
 
         User.objects.create(
-            username=username,
-            location=location,
-            age=age
+            username=u,
+            location=l,
+            age=a
         )
 
         return redirect('user')
 
     return render(req, 'userData.html')
+def user_data_update(req, pk):
+     data = User.objects.get(id=pk)
+     if req.method == "POST":
+             u = req.POST.get('username')
+             l = req.POST.get('location')
+             a = req.POST.get('age') 
+             data = User(id=pk, username=u, location=l, age=a)
+             data.save()
+             return redirect("user")    
+     return render(req, "userDataUpdate.html", {'d': data})
+def user_data_delete(req, pk):
+     data = User.objects.get(id=pk)
+     data.delete()
+     return redirect('user')
+
