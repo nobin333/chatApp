@@ -3,10 +3,13 @@ from .models import User
 
 def home (req):
      return render(req, 'home.html')
+
 def about_page (req):
      return render(req, 'about.html')
+
 def contact_page (req):
      return render(req, 'contact.html')
+
 def user_list (req):
      data = User.objects.all()
      context = {
@@ -28,16 +31,21 @@ def user_data(req):
         return redirect('user')
 
     return render(req, 'userData.html')
+
 def user_data_update(req, pk):
-     data = User.objects.get(id=pk)
-     if req.method == "POST":
-             u = req.POST.get('username')
-             l = req.POST.get('location')
-             a = req.POST.get('age') 
-             data = User(id=pk, username=u, location=l, age=a)
-             data.save()
-             return redirect("user")    
-     return render(req, "userDataUpdate.html", {'d': data})
+    data = User.objects.get(id=pk)
+
+    if req.method == "POST":
+        data.username = req.POST.get('username')
+        data.location = req.POST.get('location')
+        data.age = req.POST.get('age')
+
+        data.save()
+
+        return redirect("user")
+
+    return render(req, "userDataUpdate.html", {'d': data})
+
 def user_data_delete(req, pk):
      data = User.objects.get(id=pk)
      data.delete()
